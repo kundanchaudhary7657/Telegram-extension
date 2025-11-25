@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Telegram Disappearing Photo Sender",
+  "version": "1.0",
+  "description": "Send disappearing photos on web.telegram.org/a using a Chrome Extension.",
+  
+  "permissions": ["scripting", "activeTab"],
+
+  "host_permissions": ["https://web.telegram.org/*"],
+
+  "content_scripts": [
+    {
+      "matches": ["https://web.telegram.org/a/*"],
+      "js": ["contentScript.js"]
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://web.telegram.org/*"]
+    }
+  ]
+}
